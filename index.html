@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soumi Banerjee — HR Professional</title>
+  <meta name="description" content="Soumi Banerjee | Human Resources Professional — PGDM, Talent Acquisition, People Strategy." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ═══ HERO ═══ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: var(--nav-h);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle geometric background */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 55%;
+      height: 100%;
+      background: var(--parchment);
+      clip-path: polygon(12% 0%, 100% 0%, 100% 100%, 0% 100%);
+      z-index: 0;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 1px;
+      background: var(--line);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 5rem clamp(1.5rem, 5vw, 4rem);
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    /* ─ Animations ─ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes fadeLeft {
+      from { opacity: 0; transform: translateX(30px); }
+      to   { opacity: 1; transform: none; }
+    }
+    .animate-fade-up  { animation: fadeUp  0.8s var(--ease) both; }
+    .animate-fade-left { animation: fadeLeft 0.8s var(--ease) both; }
+
+    /* ─ Hero Text ─ */
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding: 0.45rem 0.9rem;
+      background: rgba(124,91,63,0.07);
+      border-left: 2px solid var(--accent);
+      width: fit-content;
+      border-radius: 0 2px 2px 0;
+    }
+    .hero-eyebrow::before {
+      display: none;
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 6.5vw, 5.5rem);
+      font-weight: 400;
+      line-height: 1.04;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-tagline {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 440px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      background: var(--deep);
+      color: var(--ivory);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-2px); color: #fff; }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      border: 1px solid var(--line-strong);
+      color: var(--deep);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: border-color 0.25s, color 0.25s, transform 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* ─ Hero Photo ─ */
+    .hero-photo-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-photo-frame {
+      position: relative;
+      width: 340px;
+      height: 420px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--linen);
+      box-shadow: 0 32px 80px rgba(30,24,18,0.18), 0 8px 24px rgba(30,24,18,0.08);
+    }
+    .hero-photo-frame::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, transparent 50%, rgba(124,91,63,0.12));
+      z-index: 1;
+      pointer-events: none;
+    }
+    /* Offset decorative border behind the photo */
+    .hero-photo-wrap::before {
+      content: '';
+      position: absolute;
+      top: 16px;
+      left: -16px;
+      width: 340px;
+      height: 420px;
+      border: 1.5px solid var(--accent);
+      border-radius: 4px;
+      opacity: 0.35;
+      z-index: 0;
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    /* Decorative frame accent */
+    .hero-photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Floating accent card */
+    .hero-accent-card {
+      position: absolute;
+      bottom: -1.5rem;
+      left: -2rem;
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 8px 32px rgba(30,24,18,0.1);
+      animation: fadeUp 0.8s 0.6s var(--ease) both;
+    }
+    .hero-accent-card .card-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+    .hero-accent-card .card-value {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    /* ─ Scroll cue ─ */
+    .scroll-cue {
+      position: absolute;
+      bottom: 2rem;
+      left: clamp(1.5rem, 5vw, 4rem);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      z-index: 2;
+    }
+    .scroll-cue span {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      writing-mode: vertical-lr;
+      transform: rotate(180deg);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, var(--taupe), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* ═══ ABOUT ═══ */
+    .about { background: var(--ivory); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+      margin-bottom: 5rem;
+    }
+
+    .about-bio p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--deep);
+      margin-bottom: 1.25rem;
+      text-align: justify;
+      hyphens: auto;
+    }
+    .about-bio p:first-child {
+      font-size: 1.08rem;
+      color: var(--ink);
+      font-weight: 400;
+      border-left: 3px solid var(--accent);
+      padding-left: 1.1rem;
+      text-align: left;
+      hyphens: none;
+    }
+    .about-bio p:last-child { margin-bottom: 0; }
+
+    /* Stats */
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--line);
+    }
+    .stat-card {
+      background: var(--ivory);
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.25s, box-shadow 0.25s;
+    }
+    .stat-card:hover {
+      background: #faf8f5;
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      font-weight: 400;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .stat-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--deep);
+      margin-bottom: 0.2rem;
+    }
+    .stat-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* Values */
+    .values-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--line);
+    }
+    .value-item {
+      background: var(--parchment);
+      padding: 2.5rem 2rem;
+      transition: background 0.3s, transform 0.25s;
+      border-left: 2px solid transparent;
+    }
+    .value-item:hover {
+      background: var(--blush);
+      border-left-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .value-icon {
+      font-size: 1.5rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: block;
+      opacity: 0.7;
+    }
+    .value-item h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+      line-height: 1.3;
+    }
+    .value-item p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 3rem;
+      }
+      .hero::before { clip-path: none; width: 100%; opacity: 0.4; }
+      .hero-eyebrow { justify-content: center; border-left: none; background: none; padding: 0; }
+      .hero-tagline { margin: 0 auto 2.5rem; }
+      .hero-cta { justify-content: center; }
+      .hero-photo-wrap { order: -1; }
+      .hero-photo-wrap::before { display: none; }
+      .hero-photo-frame { width: 220px; height: 270px; margin: 0 auto; }
+      .hero-accent-card { left: 50%; transform: translateX(-50%); bottom: -2.5rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .values-row { grid-template-columns: 1fr; }
+      .scroll-cue { display: none; }
+      .about-bio p:first-child { text-align: justify; border-left: none; padding-left: 0; }
+    }
+    @media (max-width: 600px) {
+      .hero-name { font-size: 2.8rem; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAV ═══ -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">Soumi <span>Banerjee</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">About</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="blogs.html">Blogs</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+
+        <!-- Left: Text -->
+        <div class="hero-text">
+          <p class="hero-eyebrow animate-fade-up" style="animation-delay:0.1s">
+            Human Resources · PGDM Candidate · Bangalore
+          </p>
+          <h1 class="hero-name animate-fade-up" style="animation-delay:0.25s">
+            Soumi<br /><em>Banerjee</em>
+          </h1>
+          <p class="hero-tagline animate-fade-up" style="animation-delay:0.4s">
+            Passionate HR professional committed to transforming workplace culture — through empathy, strategy, and the art of understanding people.
+          </p>
+          <div class="hero-cta animate-fade-up" style="animation-delay:0.55s">
+            <a href="experience.html" class="btn-primary">View Experience</a>
+            <a href="contact.html" class="btn-ghost">Get in Touch</a>
+          </div>
+        </div>
+
+        <!-- Right: Photo -->
+        <div class="hero-photo-wrap animate-fade-left" style="animation-delay:0.3s">
+          <div class="hero-photo-frame">
+            <img src="profile.png" alt="Soumi Banerjee" class="hero-photo" />
+          </div>
+          <div class="hero-accent-card">
+            <p class="card-label">Summers at</p>
+            <p class="card-value" style="font-size:1rem;font-weight:500;color:var(--deep);font-family:var(--font-body);">The Chancery Pavilion, Bangalore</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Scroll Cue -->
+      <div class="scroll-cue animate-fade-up" style="animation-delay:1s">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ═══ ABOUT ═══ -->
+    <section class="about section">
+      <div class="section-label"><span>About Me</span></div>
+      <h2 class="section-heading reveal">
+        Architecting <em>People-First</em><br />Organisations
+      </h2>
+
+      <div class="about-grid">
+        <div class="about-bio reveal reveal-delay-1">
+          <p>
+            I am Soumi Banerjee — an ardent Human Resources professional from Kolkata, West Bengal,
+            currently pursuing a Post-Graduate Diploma in Management with a specialisation in Human
+            Resource Management and Services at GIBS Business School, Bangalore.
+          </p>
+          <p>
+            My professional journey is rooted in the conviction that exceptional organisations are
+            built upon the foundation of their people. With hands-on exposure to end-to-end talent
+            acquisition, onboarding architecture, and employee engagement at both an agile start-up
+            and a multinational insurance corporation, I bring a distinctive blend of strategic
+            acumen and operational dexterity to every HR mandate I undertake.
+          </p>
+          <p>
+            Beyond metrics and processes, I am a storyteller — a Creative Head for my college's
+            Wall Magazine and a practitioner of puppetry — bringing a uniquely human sensitivity to
+            the science of people management.
+          </p>
+        </div>
+
+        <div class="about-stats reveal reveal-delay-2">
+          <div class="stat-card">
+            <span class="stat-num">32</span>
+            <span class="stat-label">Candidates Hired</span>
+            <span class="stat-sub">in 3 months at EvePaper</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">12</span>
+            <span class="stat-label">Team Members Led</span>
+            <span class="stat-sub">cross-functional project</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">2+</span>
+            <span class="stat-label">Years Experience</span>
+            <span class="stat-sub">across HR & client roles</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">2</span>
+            <span class="stat-label">Certifications</span>
+            <span class="stat-sub">NPTEL · Udemy</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Values Row -->
+      <div class="values-row">
+        <div class="value-item reveal reveal-delay-1">
+          <div class="value-icon">◈</div>
+          <h3>Strategic Talent Acquisition</h3>
+          <p>Aligning recruitment initiatives with business objectives through data-informed methodologies and ATS-driven workflows.</p>
+        </div>
+        <div class="value-item reveal reveal-delay-2">
+          <div class="value-icon">◈</div>
+          <h3>Employee Experience Design</h3>
+          <p>Crafting onboarding journeys and engagement frameworks that foster belonging, accelerate productivity, and reduce attrition.</p>
+        </div>
+        <div class="value-item reveal reveal-delay-3">
+          <div class="value-icon">◈</div>
+          <h3>HR Analytics & Insight</h3>
+          <p>Leveraging data to surface actionable intelligence on workforce trends, enabling evidence-backed people decisions.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <p>© 2026 Soumi Banerjee. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="https://linkedin.com/in/soumi-banerjee-hrm" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:soumibanerjeehr@gmail.com">Email</a>
+    </div>
+  </footer>
+
+  <script src="assets.js"></script>
+  <script src="nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills — Soumi Banerjee</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .page-header {
+      padding: calc(var(--nav-h) + 5rem) clamp(1.5rem,5vw,4rem) 3rem;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .skills-wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 4rem clamp(1.5rem,5vw,4rem) 6rem;
+    }
+
+    /* ─── Block header ─── */
+    .skills-block {
+      margin-bottom: 5rem;
+    }
+    .skills-block-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .block-num {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 400;
+      color: var(--linen);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .block-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+    .block-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* ─── Competency skill bars ─── */
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    .skill-item {
+      background: var(--parchment);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 1.25rem 1.5rem;
+      transition: border-color 0.3s;
+    }
+    .skill-item:hover { border-color: var(--accent-lt); }
+    .skill-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+    .skill-name {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--deep);
+    }
+    .skill-pct {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      font-family: var(--font-display);
+    }
+    .skill-bar-bg {
+      height: 3px;
+      background: var(--linen);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .skill-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+      border-radius: 2px;
+      width: 0;
+      transition: width 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* ─── Tech pills ─── */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .tech-card {
+      background: var(--parchment);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.75rem;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .tech-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(30,24,18,0.08);
+    }
+    .tech-icon {
+      width: 48px; height: 48px;
+      border-radius: 10px;
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .tech-name {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--deep);
+    }
+
+    /* ─── Soft skills ─── */
+    .soft-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .soft-card {
+      background: var(--ivory);
+      padding: 2rem;
+      transition: background 0.3s;
+    }
+    .soft-card:hover { background: var(--blush); }
+    .soft-icon {
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .soft-card h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+    .soft-card p {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ─── Languages ─── */
+    .lang-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .lang-card {
+      background: var(--parchment);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 1.75rem;
+    }
+    .lang-name {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--ink);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    .lang-level {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .lang-dots {
+      display: flex;
+      gap: 0.4rem;
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+    }
+    .dot.filled { background: var(--accent); }
+    .dot.half { background: var(--accent-lt); }
+    .dot.empty { background: var(--linen); border: 1px solid var(--taupe); }
+
+    @media (max-width: 768px) {
+      .skill-grid { grid-template-columns: 1fr; }
+      .tech-grid { grid-template-columns: repeat(2, 1fr); }
+      .soft-grid { grid-template-columns: 1fr; }
+      .lang-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">Soumi <span>Banerjee</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">About</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="blogs.html">Blogs</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main>
+    <div class="page-header">
+      <div class="section-label"><span>Capabilities</span></div>
+      <h1 class="section-heading" style="margin-bottom:0">
+        Areas of <em>Expertise</em>
+      </h1>
+    </div>
+
+    <div class="skills-wrap">
+
+      <!-- ═ 01 HR Competencies ═ -->
+      <div class="skills-block reveal">
+        <div class="skills-block-header">
+          <span class="block-num">01</span>
+          <div>
+            <h2 class="block-title">HR Competencies</h2>
+            <p class="block-sub">Core human resources capabilities developed through applied, real-world exposure</p>
+          </div>
+        </div>
+        <div class="skill-grid">
+          <div class="skill-item">
+            <div class="skill-item-top">
+              <span class="skill-name">Talent Acquisition</span>
+              <span class="skill-pct">92%</span>
+            </div>
+            <div class="skill-bar-bg"><div class="skill-bar" data-w="92"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-top">
+              <span class="skill-name">Employee Engagement</span>
+              <span class="skill-pct">88%</span>
+            </div>
+            <div class="skill-bar-bg"><div class="skill-bar" data-w="88"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-top">
+              <span class="skill-name">Onboarding & Offboarding</span>
+              <span class="skill-pct">85%</span>
+            </div>
+            <div class="skill-bar-bg"><div class="skill-bar" data-w="85"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-top">
+              <span class="skill-name">Performance Management</span>
+              <span class="skill-pct">78%</span>
+            </div>
+            <div class="skill-bar-bg"><div class="skill-bar" data-w="78"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-top">
+              <span class="skill-name">Employee Relations</span>
+              <span class="skill-pct">80%</span>
+            </div>
+            <div class="skill-bar-bg"><div class="skill-bar" data-w="80"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-top">
+              <span class="skill-name">HR Policy & Compliance</span>
+              <span class="skill-pct">75%</span>
+            </div>
+            <div class="skill-bar-bg"><div class="skill-bar" data-w="75"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-top">
+              <span class="skill-name">Employer Branding</span>
+              <span class="skill-pct">72%</span>
+            </div>
+            <div class="skill-bar-bg"><div class="skill-bar" data-w="72"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-top">
+              <span class="skill-name">Strategic HRM</span>
+              <span class="skill-pct">76%</span>
+            </div>
+            <div class="skill-bar-bg"><div class="skill-bar" data-w="76"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-top">
+              <span class="skill-name">HR Analytics</span>
+              <span class="skill-pct">68%</span>
+            </div>
+            <div class="skill-bar-bg"><div class="skill-bar" data-w="68"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-top">
+              <span class="skill-name">HRIS & ATS</span>
+              <span class="skill-pct">74%</span>
+            </div>
+            <div class="skill-bar-bg"><div class="skill-bar" data-w="74"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═ 02 Technical ═ -->
+      <div class="skills-block reveal reveal-delay-1">
+        <div class="skills-block-header">
+          <span class="block-num">02</span>
+          <div>
+            <h2 class="block-title">Technical Proficiency</h2>
+            <p class="block-sub">Tools and platforms that power efficient HR operations</p>
+          </div>
+        </div>
+        <div class="tech-grid">
+          <div class="tech-card">
+            <div class="tech-icon">
+              <svg viewBox="0 0 32 32" width="26" height="26"><rect width="32" height="32" rx="4" fill="#1D6F42"/><text x="16" y="22" text-anchor="middle" font-size="14" font-family="Arial" fill="white" font-weight="bold">X</text></svg>
+            </div>
+            <span class="tech-name">Microsoft Excel</span>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon">
+              <svg viewBox="0 0 32 32" width="26" height="26"><rect width="32" height="32" rx="4" fill="#2B579A"/><text x="16" y="22" text-anchor="middle" font-size="14" font-family="Arial" fill="white" font-weight="bold">W</text></svg>
+            </div>
+            <span class="tech-name">Microsoft Word</span>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon">
+              <svg viewBox="0 0 32 32" width="26" height="26"><rect width="32" height="32" rx="4" fill="#C43E1C"/><text x="16" y="22" text-anchor="middle" font-size="11" font-family="Arial" fill="white" font-weight="bold">PPT</text></svg>
+            </div>
+            <span class="tech-name">PowerPoint</span>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon">
+              <svg viewBox="0 0 32 32" width="26" height="26"><rect width="32" height="32" rx="4" fill="#0A66C2"/><text x="16" y="22" text-anchor="middle" font-size="13" font-family="Arial" fill="white" font-weight="bold">in</text></svg>
+            </div>
+            <span class="tech-name">LinkedIn Recruiting</span>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon">
+              <svg viewBox="0 0 32 32" width="26" height="26"><rect width="32" height="32" rx="4" fill="#6B4F3A"/><text x="16" y="22" text-anchor="middle" font-size="9" font-family="Arial" fill="white" font-weight="bold">ATS</text></svg>
+            </div>
+            <span class="tech-name">ATS Platforms</span>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon">
+              <svg viewBox="0 0 32 32" width="26" height="26"><rect width="32" height="32" rx="4" fill="#2E2B27"/><text x="16" y="22" text-anchor="middle" font-size="9" font-family="Arial" fill="#C4A882" font-weight="bold">REC</text></svg>
+            </div>
+            <span class="tech-name">Record Management</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═ 03 Soft Skills ═ -->
+      <div class="skills-block reveal reveal-delay-2">
+        <div class="skills-block-header">
+          <span class="block-num">03</span>
+          <div>
+            <h2 class="block-title">Interpersonal Excellence</h2>
+            <p class="block-sub">The human qualities that underpin impactful HR practice</p>
+          </div>
+        </div>
+        <div class="soft-grid">
+          <div class="soft-card">
+            <div class="soft-icon">◎</div>
+            <h3>Communication</h3>
+            <p>Articulating complex HR concepts with clarity, empathy, and precision across all organisational hierarchies.</p>
+          </div>
+          <div class="soft-card">
+            <div class="soft-icon">◎</div>
+            <h3>Conflict Resolution</h3>
+            <p>Navigating interpersonal tensions with composure, impartiality, and a commitment to equitable outcomes.</p>
+          </div>
+          <div class="soft-card">
+            <div class="soft-icon">◎</div>
+            <h3>Empathy</h3>
+            <p>Cultivating psychological safety by listening deeply and acknowledging the lived experiences of colleagues.</p>
+          </div>
+          <div class="soft-card">
+            <div class="soft-icon">◎</div>
+            <h3>Collaborative Leadership</h3>
+            <p>Galvanising cross-functional teams around shared objectives, fostering ownership and accountability.</p>
+          </div>
+          <div class="soft-card">
+            <div class="soft-icon">◎</div>
+            <h3>Adaptability</h3>
+            <p>Thriving in ambiguous, fast-paced environments by pivoting strategies with agility whilst maintaining direction.</p>
+          </div>
+          <div class="soft-card">
+            <div class="soft-icon">◎</div>
+            <h3>Stakeholder Management</h3>
+            <p>Fostering trust-based relationships with hiring managers, leadership, and candidates through responsive engagement.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═ 04 Languages ═ -->
+      <div class="skills-block reveal reveal-delay-3">
+        <div class="skills-block-header">
+          <span class="block-num">04</span>
+          <div>
+            <h2 class="block-title">Languages</h2>
+            <p class="block-sub">Bridging communication across cultures and communities</p>
+          </div>
+        </div>
+        <div class="lang-row">
+          <div class="lang-card">
+            <span class="lang-name">English</span>
+            <span class="lang-level">Professional Proficiency</span>
+            <div class="lang-dots">
+              <span class="dot filled"></span><span class="dot filled"></span>
+              <span class="dot filled"></span><span class="dot filled"></span>
+              <span class="dot filled"></span>
+            </div>
+          </div>
+          <div class="lang-card">
+            <span class="lang-name">हिंदी</span>
+            <span class="lang-level">Full Working Proficiency</span>
+            <div class="lang-dots">
+              <span class="dot filled"></span><span class="dot filled"></span>
+              <span class="dot filled"></span><span class="dot filled"></span>
+              <span class="dot half"></span>
+            </div>
+          </div>
+          <div class="lang-card">
+            <span class="lang-name">বাংলা</span>
+            <span class="lang-level">Native / Mother Tongue</span>
+            <div class="lang-dots">
+              <span class="dot filled"></span><span class="dot filled"></span>
+              <span class="dot filled"></span><span class="dot filled"></span>
+              <span class="dot filled"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Soumi Banerjee. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="https://linkedin.com/in/soumi-banerjee-hrm" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:soumibanerjeehr@gmail.com">Email</a>
+    </div>
+  </footer>
+
+  <script src="assets.js"></script>
+  <script src="nav.js"></script>
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('.skill-bar').forEach(bar => {
+            setTimeout(() => { bar.style.width = bar.dataset.w + '%'; }, 200);
+          });
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.skill-grid').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

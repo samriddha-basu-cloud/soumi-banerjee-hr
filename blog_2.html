@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day One Matters: Designing Onboarding Experiences That Last — Soumi Banerjee</title>
+  <!-- Open Graph / LinkedIn -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://soumi-banerjee-hr.vercel.app/blog_2.html" />
+  <meta property="og:title" content="Day One Matters: Designing Onboarding Experiences That Last" />
+  <meta property="og:description" content="Onboarding is not a one-day administrative exercise. It is the first real conversation an organisation has with its newest members — and it sets the tone for everything that follows." />
+  <meta property="og:image" content="https://soumi-banerjee-hr.vercel.app/images/og-blog2.jpg" />
+  <meta property="og:site_name" content="Soumi Banerjee | HR Perspectives" />
+  <meta property="article:author" content="Soumi Banerjee" />
+  <meta property="article:published_time" content="2026-04-01" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Day One Matters: Designing Onboarding Experiences That Last" />
+  <meta name="twitter:description" content="Onboarding is not a one-day administrative exercise. It sets the tone for everything that follows." />
+  <meta name="twitter:image" content="https://soumi-banerjee-hr.vercel.app/images/og-blog2.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink: #1a1410; --cream: #f7f3ee; --parchment: #f0ebe3;
+      --gold: #b5853a; --gold-lt: rgba(181,133,58,0.1);
+      --muted: #7a6e63; --line: rgba(26,20,16,0.1);
+      --max-w: 1200px; --nav-h: 64px;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+      --ease: cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--cream); color: var(--ink); overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+    .progress-bar { position: fixed; top: 0; left: 0; height: 2px; background: var(--gold); width: 0%; z-index: 200; transition: width 0.1s linear; }
+    .nav { position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(1.5rem,5vw,4rem); background: rgba(247,243,238,0.93); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); z-index: 100; }
+    .nav-logo { font-family: var(--serif); font-size: 1.25rem; font-weight: 400; color: var(--ink); }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-toggle { display: none; }
+
+    .blog-hero { background: var(--ink); padding: calc(var(--nav-h) + 5rem) clamp(1.5rem,5vw,4rem) 4.5rem; position: relative; overflow: hidden; }
+    .blog-hero::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--gold); }
+    .ghost-label { position: absolute; right: -1rem; bottom: -3rem; font-family: var(--serif); font-size: 18rem; font-weight: 600; color: rgba(255,255,255,0.025); line-height: 1; letter-spacing: -0.05em; pointer-events: none; user-select: none; }
+    .hero-inner { max-width: var(--max-w); margin: 0 auto; position: relative; z-index: 1; }
+    .breadcrumb { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 2.5rem; }
+    .breadcrumb a { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+    .breadcrumb span { font-size: 0.65rem; color: rgba(255,255,255,0.2); }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 2rem; }
+    .htag { font-size: 0.58rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.2rem 0.6rem; border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.45); }
+    .blog-title { font-family: var(--serif); font-size: clamp(2.2rem,5vw,3.8rem); font-weight: 300; color: #fff; line-height: 1.1; letter-spacing: -0.02em; max-width: 820px; margin-bottom: 2.5rem; }
+    .blog-title em { font-style: italic; color: var(--gold); }
+    .byline { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; padding-top: 1.75rem; border-top: 1px solid rgba(255,255,255,0.08); }
+    .byline-avatar { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 1.1rem; color: rgba(255,255,255,0.5); flex-shrink: 0; }
+    .byline-name { font-size: 0.88rem; font-weight: 500; color: rgba(255,255,255,0.9); }
+    .byline-role { font-size: 0.72rem; color: rgba(255,255,255,0.38); margin-top: 0.1rem; }
+    .byline-div { width: 1px; height: 26px; background: rgba(255,255,255,0.1); }
+    .byline-stat { font-size: 0.72rem; color: rgba(255,255,255,0.4); }
+
+    .article-wrap { max-width: var(--max-w); margin: 0 auto; padding: 5rem clamp(1.5rem,5vw,4rem) 6rem; display: grid; grid-template-columns: 1fr 260px; gap: 5rem; align-items: start; }
+    .article-sidebar { position: sticky; top: calc(var(--nav-h) + 2rem); display: flex; flex-direction: column; gap: 1.25rem; }
+    .sidebar-card { background: var(--parchment); border: 1px solid var(--line); padding: 1.5rem; }
+    .sidebar-label { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.6rem; }
+    .sidebar-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+    .toc-list { list-style: none; }
+    .toc-list li { padding-left: 1rem; margin-bottom: 0.6rem; position: relative; }
+    .toc-list li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 4px; height: 4px; border-radius: 50%; background: var(--line); transition: background 0.25s; }
+    .toc-list li.active::before { background: var(--gold); }
+    .toc-list a { font-size: 0.8rem; color: var(--muted); line-height: 1.45; transition: color 0.2s; }
+    .toc-list a:hover, .toc-list li.active a { color: var(--gold); }
+    .share-link { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; color: var(--gold); font-weight: 500; border: 1px solid rgba(181,133,58,0.25); padding: 0.7rem 1rem; transition: background 0.25s; }
+    .share-link:hover { background: var(--gold-lt); }
+
+    .article-body { min-width: 0; }
+    .article-body h2 { font-family: var(--serif); font-size: 1.6rem; font-weight: 500; color: var(--ink); margin: 3rem 0 1rem; line-height: 1.2; position: relative; padding-left: 1.25rem; }
+    .article-body h2::before { content: ''; position: absolute; left: 0; top: 0.12em; width: 2px; height: 1em; background: var(--gold); }
+    .article-body h3 { font-family: var(--serif); font-size: 1.2rem; font-weight: 500; color: var(--ink); margin: 2.25rem 0 0.75rem; }
+    .article-body p { font-size: 1rem; line-height: 1.92; color: #3d3329; margin-bottom: 1.5rem; }
+    .article-body ul { margin: 0 0 1.5rem; list-style: none; }
+    .article-body li { font-size: 0.95rem; line-height: 1.8; color: #3d3329; margin-bottom: 0.65rem; padding-left: 1.5rem; position: relative; }
+    .article-body li::before { content: '◆'; position: absolute; left: 0; color: var(--gold); font-size: 0.45rem; top: 0.5em; }
+    .article-body strong { color: var(--ink); font-weight: 600; }
+    .article-body em { color: var(--gold); font-style: italic; }
+
+    .pull-quote { margin: 2.5rem 0; padding: 2.25rem 2.5rem; background: var(--ink); position: relative; overflow: hidden; }
+    .pull-quote::before { content: '\201C'; position: absolute; top: -1rem; left: 1.5rem; font-family: var(--serif); font-size: 8rem; color: var(--gold); opacity: 0.2; line-height: 1; }
+    .pull-quote p { font-family: var(--serif); font-size: 1.25rem; font-style: italic; color: rgba(255,255,255,0.92); line-height: 1.65; margin: 0; position: relative; z-index: 1; }
+
+    .insight-box { background: var(--gold-lt); border: 1px solid rgba(181,133,58,0.2); border-left: 3px solid var(--gold); padding: 1.5rem 1.75rem; margin: 2rem 0; }
+    .insight-label { font-size: 0.58rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+    .insight-box p { margin: 0; font-size: 0.92rem; color: #4a3f34; }
+
+    .article-divider { border: none; margin: 3rem 0; height: 1px; background: var(--line); }
+
+    /* FRAMEWORK STEPS */
+    .steps { display: flex; flex-direction: column; gap: 1.25rem; margin: 2rem 0; }
+    .step { display: grid; grid-template-columns: 60px 1fr; gap: 1.5rem; padding: 1.75rem; background: var(--parchment); border: 1px solid var(--line); border-left: 2px solid var(--gold); }
+    .step-n { font-family: var(--serif); font-size: 2rem; font-weight: 300; color: var(--gold); line-height: 1; }
+    .step h4 { font-family: var(--serif); font-size: 1.1rem; font-weight: 500; color: var(--ink); margin-bottom: 0.4rem; }
+    .step p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; margin: 0; }
+
+    .author-card { border: 1px solid var(--line); border-top: 2px solid var(--gold); padding: 2rem; display: flex; gap: 1.5rem; align-items: flex-start; background: var(--parchment); margin-top: 4rem; }
+    .author-avatar { width: 68px; height: 68px; border-radius: 50%; background: var(--line); border: 2px solid var(--line); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 1.6rem; color: var(--muted); }
+    .author-kicker { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
+    .author-name { font-family: var(--serif); font-size: 1.15rem; font-weight: 500; color: var(--ink); margin-bottom: 0.4rem; }
+    .author-bio { font-size: 0.86rem; color: var(--muted); line-height: 1.65; }
+
+    .blog-nav-bar { max-width: var(--max-w); margin: 0 auto; padding: 2rem clamp(1.5rem,5vw,4rem) 1rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .nav-link-pill { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 0.4rem; transition: gap 0.25s, color 0.25s; }
+    .nav-link-pill:hover { gap: 0.7rem; color: var(--ink); }
+
+    .footer { border-top: 1px solid var(--line); padding: 2.5rem clamp(1.5rem,5vw,4rem); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; max-width: var(--max-w); margin: 2rem auto 0; }
+    .footer p { font-size: 0.78rem; color: var(--muted); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.78rem; color: var(--muted); transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+      .nav-toggle span { width: 22px; height: 1.5px; background: var(--ink); display: block; }
+      .article-wrap { grid-template-columns: 1fr; gap: 3rem; }
+      .article-sidebar { position: static; }
+      .ghost-label { font-size: 8rem; }
+      .step { grid-template-columns: 1fr; gap: 0.75rem; }
+      .footer { flex-direction: column; text-align: center; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progress"></div>
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">Soumi <span>Banerjee</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">About</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="blogs.html" class="active">Blogs</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </nav>
+
+  <main>
+    <div class="blog-hero">
+      <div class="ghost-label">02</div>
+      <div class="hero-inner">
+        <nav class="breadcrumb">
+          <a href="blogs.html">Perspectives</a>
+          <span>›</span>
+          <span style="color:rgba(255,255,255,0.35);font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase">Onboarding</span>
+        </nav>
+        <div class="hero-tags">
+          <span class="htag">Onboarding</span>
+          <span class="htag">Employee Experience</span>
+          <span class="htag">Culture</span>
+        </div>
+        <h1 class="blog-title">Day One Matters: Designing Onboarding<br />Experiences That <em>Last</em></h1>
+        <div class="byline">
+          <div class="byline-avatar">SB</div>
+          <div>
+            <div class="byline-name">Soumi Banerjee</div>
+            <div class="byline-role">HR Professional · PGDM Candidate</div>
+          </div>
+          <div class="byline-div"></div>
+          <span class="byline-stat">April 2026</span>
+          <div class="byline-div"></div>
+          <span class="byline-stat">5 min read</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="article-wrap">
+      <article class="article-body">
+        <p>There is a peculiar kind of anxiety that accompanies a first day of work. The building is unfamiliar, the faces are new, the unwritten rules of the team culture are invisible and everywhere. New employees arrive brimming with potential and a genuine desire to contribute — but how they are received in those first critical hours can either ignite that potential or quietly extinguish it.</p>
+        <p>Onboarding is not a one-day administrative exercise. It is the first real conversation an organisation has with its newest members — and like all important conversations, it sets the tone for everything that follows.</p>
+
+        <div class="pull-quote">
+          <p>Employees who experience structured, empathy-led onboarding are significantly more likely to still be at the company after their first year — and to recommend it to others.</p>
+        </div>
+
+        <h2 id="problem">The Onboarding Problem</h2>
+        <p>Most onboarding programmes are designed around organisational convenience rather than employee experience. They are built to transfer information — policy manuals, compliance training, IT setup — rather than to build belonging. The new hire is processed rather than welcomed.</p>
+        <p>At EvePaper, as part of our cross-functional team of 12, I helped redesign our onboarding module from the ground up. We began by asking a deceptively simple question: <em>What does a new employee actually need in their first 90 days to feel capable, connected, and committed?</em> The answers surprised us.</p>
+
+        <div class="insight-box">
+          <div class="insight-label">Key Insight</div>
+          <p>Our team interviews revealed that new hires consistently ranked "knowing who to go to for help" and "feeling like their manager genuinely cares" higher than any formal training content in determining their early engagement levels.</p>
+        </div>
+
+        <h2 id="framework">The 30-60-90 Framework</h2>
+        <p>A well-designed onboarding experience doesn't end after orientation week. It unfolds deliberately across the first 90 days, with each phase serving a distinct developmental purpose:</p>
+        <div class="steps">
+          <div class="step">
+            <div class="step-n">30</div>
+            <div>
+              <h4>Days 1–30: Orientation &amp; Belonging</h4>
+              <p>The focus is safety and belonging. Introductions, cultural context, team rituals, and a clear "buddy" system. The new hire should leave this phase knowing who they can ask for help, what their first deliverable is, and that their manager is invested in their success.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-n">60</div>
+            <div>
+              <h4>Days 31–60: Contribution &amp; Connection</h4>
+              <p>The new hire begins contributing meaningfully. Structured touchpoints with cross-functional colleagues expand their internal network. A mid-point HR check-in creates a safe space to flag concerns before they become frustrations.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-n">90</div>
+            <div>
+              <h4>Days 61–90: Ownership &amp; Growth</h4>
+              <p>The employee moves from learning mode to ownership mode. They lead a project or presentation, reflecting their growing confidence and integration. A formal 90-day review — framed as a conversation, not an evaluation — acknowledges their progress.</p>
+            </div>
+          </div>
+        </div>
+
+        <h2 id="hospitality">Lessons from Luxury Hospitality</h2>
+        <p>In my current role at The Chancery Pavilion, one of Bangalore's premier luxury hotels, I've observed that the hospitality industry has long understood something that corporate HR is only beginning to grasp: the employee experience and the customer experience are inseparable.</p>
+        <p>Hotels train their staff not just in procedures, but in presence — the art of being fully attentive, responsive, and warm in every interaction. When these principles are applied to HR onboarding, the results are transformative.</p>
+
+        <hr class="article-divider" />
+
+        <h2 id="practical">What Great Onboarding Actually Includes</h2>
+        <ul>
+          <li><strong>A welcome before Day One:</strong> Send a personal note, a team introduction, or a small welcome gift before the new hire's first day. Reduce the unknowns before they walk through the door.</li>
+          <li><strong>A dedicated buddy or mentor:</strong> A peer — not a manager — who answers the questions too informal to ask in official channels.</li>
+          <li><strong>Regular, scheduled check-ins:</strong> Weekly 15-minute touchpoints in the first month signal that the organisation is paying attention.</li>
+          <li><strong>Clarity over comprehensiveness:</strong> Resist the urge to onboard everything at once. Prioritise what the new hire needs in week one, and defer the rest.</li>
+          <li><strong>Feedback in both directions:</strong> Ask new hires what's working and what isn't. Their fresh eyes are an extraordinary source of organisational insight.</li>
+        </ul>
+
+        <h2 id="conclusion">Conclusion: The Gift of a Great Beginning</h2>
+        <p>Organisations invest considerable resources in attracting the right people. It is both logical and humane to invest equally in ensuring those people have the conditions to succeed. A thoughtfully designed onboarding programme is not an optional enhancement — it is foundational infrastructure for retention, performance, and culture.</p>
+        <p>Day One matters. But so do Days Two through Ninety. And how you show up in each of those moments tells your newest employees everything about the kind of organisation you are.</p>
+
+        <div class="author-card">
+          <div class="author-avatar">SB</div>
+          <div>
+            <div class="author-kicker">Written by</div>
+            <div class="author-name">Soumi Banerjee</div>
+            <p class="author-bio">HR Professional and PGDM candidate at GIBS Business School, Bangalore. Co-designed an onboarding module at EvePaper Pvt Ltd. Currently gaining hospitality HR experience at The Chancery Pavilion, Bengaluru.</p>
+          </div>
+        </div>
+      </article>
+
+      <aside class="article-sidebar">
+        <div class="sidebar-card">
+          <p class="sidebar-label">In This Article</p>
+          <ul class="toc-list" id="tocList">
+            <li><a href="#problem">The Onboarding Problem</a></li>
+            <li><a href="#framework">The 30-60-90 Framework</a></li>
+            <li><a href="#hospitality">Lessons from Hospitality</a></li>
+            <li><a href="#practical">What Great Onboarding Includes</a></li>
+            <li><a href="#conclusion">Conclusion</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-card">
+          <p class="sidebar-label">Share</p>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsoumi-banerjee-hr.vercel.app%2Fblog_2.html" target="_blank" rel="noopener" class="share-link">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 010-4.124 2.062 2.062 0 010 4.124zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            Share on LinkedIn
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="blog-nav-bar">
+      <a href="blog_1.html" class="nav-link-pill">← Previous Article</a>
+      <a href="blog_3.html" class="nav-link-pill">Next Article →</a>
+    </div>
+  </main>
+
+  <div class="footer">
+    <p>© 2026 Soumi Banerjee. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="https://linkedin.com/in/soumi-banerjee-hrm" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:soumibanerjeehr@gmail.com">Email</a>
+    </div>
+  </div>
+
+  <script>
+    const bar = document.getElementById('progress');
+    window.addEventListener('scroll', () => { const d = document.documentElement; bar.style.width = (d.scrollTop / (d.scrollHeight - d.clientHeight) * 100) + '%'; });
+    const headings = document.querySelectorAll('.article-body h2[id]');
+    const tocItems = document.querySelectorAll('#tocList li');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { tocItems.forEach(li => li.classList.remove('active')); const a = document.querySelector(`#tocList a[href="#${e.target.id}"]`); if (a) a.closest('li').classList.add('active'); } });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    headings.forEach(h => obs.observe(h));
+  </script>
+</body>
+</html>

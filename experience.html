@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experience — Soumi Banerjee</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ─── Page Header ─── */
+    .page-header {
+      padding: calc(var(--nav-h) + 5rem) clamp(1.5rem,5vw,4rem) 3rem;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+    .page-header::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: clamp(1.5rem,5vw,4rem);
+      width: 60px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    /* ═══ TIMELINE — REDESIGNED ═══ */
+    .timeline {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 5rem clamp(1.5rem,5vw,4rem) 3rem;
+      position: relative;
+    }
+
+    /* Animated rail */
+    .timeline-rail {
+      position: absolute;
+      left: calc(clamp(1.5rem,5vw,4rem) + 23px);
+      top: 5rem;
+      bottom: 3rem;
+      width: 1px;
+      background: var(--line);
+    }
+    .timeline-rail::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(to bottom, var(--accent), rgba(124,91,63,0.2));
+      transition: height 1.8s cubic-bezier(0.22,1,0.36,1);
+    }
+    .timeline-rail.filled::after { height: 100%; }
+
+    /* Each entry */
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 2.5rem;
+      margin-bottom: 5rem;
+      position: relative;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1),
+                  transform 0.65s cubic-bezier(0.22,1,0.36,1);
+    }
+    .timeline-item.tl-visible { opacity: 1; transform: none; }
+    .timeline-item:last-child { margin-bottom: 0; }
+
+    /* Node */
+    .timeline-dot {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--ivory);
+      border: 1.5px solid var(--line-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+      transition: border-color 0.35s, background 0.35s, box-shadow 0.35s, transform 0.35s;
+    }
+    .timeline-item.tl-visible .timeline-dot {
+      box-shadow: 0 2px 12px rgba(124,91,63,0.1);
+    }
+    .timeline-item:hover .timeline-dot {
+      transform: scale(1.1);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 6px rgba(124,91,63,0.09), 0 4px 16px rgba(124,91,63,0.15);
+    }
+    .timeline-dot.current {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 5px rgba(124,91,63,0.15), 0 4px 20px rgba(124,91,63,0.25);
+    }
+    .timeline-dot.current svg { color: #fff; }
+    .timeline-dot.current::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 1px solid rgba(124,91,63,0.3);
+      animation: rippleRing 2.4s ease-out infinite;
+    }
+    .timeline-dot.current::after {
+      content: '';
+      position: absolute;
+      inset: -15px;
+      border-radius: 50%;
+      border: 1px solid rgba(124,91,63,0.12);
+      animation: rippleRing 2.4s ease-out 0.7s infinite;
+    }
+    @keyframes rippleRing {
+      0%   { opacity: 1; transform: scale(0.82); }
+      100% { opacity: 0; transform: scale(1.12); }
+    }
+    .timeline-dot svg { color: var(--muted); transition: color 0.3s; }
+
+    /* Floating year beside node */
+    .timeline-year {
+      position: absolute;
+      left: -0.25rem;
+      top: 56px;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      writing-mode: vertical-lr;
+      transform: rotate(180deg);
+      opacity: 0;
+      transition: opacity 0.5s 0.35s;
+    }
+    .timeline-item.tl-visible .timeline-year { opacity: 1; }
+
+    .timeline-content { padding-top: 0; }
+
+    /* Company header — card-top */
+    .company-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 1.25rem 1.75rem;
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      border-radius: 8px 8px 0 0;
+      border-bottom: 2px solid var(--line);
+      transition: border-bottom-color 0.3s;
+    }
+    .timeline-item:hover .company-header { border-bottom-color: var(--accent); }
+
+    .company-logo-wrap {
+      width: 52px; height: 52px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      padding: 5px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .company-logo-wrap img { width: 100%; height: 100%; object-fit: contain; }
+    .company-meta { flex: 1; min-width: 0; }
+    .company-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.15rem;
+    }
+    .company-type {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .current-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.8rem;
+      background: rgba(124,91,63,0.08);
+      border: 1px solid rgba(124,91,63,0.22);
+      border-radius: 20px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .current-badge::before {
+      content: '';
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: #5ab787;
+      animation: blink 1.8s ease infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+    /* Role block */
+    .role-block {
+      background: var(--parchment);
+      padding: 1.75rem 2rem;
+      border: 1px solid var(--line);
+      border-top: none;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    .role-block:last-of-type { border-radius: 0 0 8px 8px; }
+    .role-block + .role-block { border-top: 1px dashed var(--line); }
+    /* Animated left accent bar */
+    .role-block::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--accent), rgba(124,91,63,0.3));
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.45s cubic-bezier(0.22,1,0.36,1);
+    }
+    .timeline-item:hover .role-block::before { transform: scaleY(1); }
+    .role-block:hover { background: #f8f5f0; }
+
+    .role-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+    .role-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .role-date {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      background: rgba(124,91,63,0.07);
+      padding: 0.2rem 0.55rem;
+      border-radius: 3px;
+    }
+    .role-loc { font-size: 0.73rem; color: var(--taupe); }
+
+    .role-desc {
+      font-size: 0.92rem;
+      color: var(--deep);
+      line-height: 1.75;
+      margin-bottom: 1.25rem;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .achievement-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .achievement-list li {
+      display: flex;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--deep);
+      line-height: 1.7;
+      text-align: justify;
+      hyphens: auto;
+    }
+    .ach-dot {
+      color: var(--accent);
+      margin-top: 0.35em;
+      flex-shrink: 0;
+      font-size: 0.6rem;
+    }
+
+    /* Impact strip */
+    .impact-strip {
+      display: flex;
+      gap: 1px;
+      margin-top: 1.5rem;
+      background: var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .impact-item {
+      flex: 1;
+      background: var(--ivory);
+      padding: 1.1rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: background 0.25s;
+    }
+    .impact-item:hover { background: #faf8f5; }
+    .impact-num {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 400;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .impact-lbl {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* ─── Education ─── */
+    .edu-section {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2rem clamp(1.5rem,5vw,4rem) 5rem;
+    }
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .edu-card {
+      display: flex;
+      gap: 1.5rem;
+      background: var(--parchment);
+      border: 1px solid var(--line);
+      border-left: 3px solid transparent;
+      border-radius: 6px;
+      padding: 2rem;
+      align-items: flex-start;
+      transition: box-shadow 0.3s, border-color 0.3s;
+    }
+    .edu-card:hover {
+      box-shadow: 0 8px 32px rgba(30,24,18,0.08);
+      border-left-color: var(--accent);
+    }
+    .edu-badge {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: rgba(124,91,63,0.1);
+      border: 1px solid rgba(124,91,63,0.2);
+      padding: 0.4rem 0.75rem;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+    }
+    .edu-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+    }
+    .edu-degree { font-size: 0.88rem; color: var(--deep); margin-bottom: 0.5rem; }
+    .edu-year {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    .edu-note { font-size: 0.8rem; color: var(--muted); }
+
+    /* ─── Certs ─── */
+    .cert-section {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem,5vw,4rem) 5rem;
+    }
+    .cert-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .cert-card {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      border-left: 3px solid transparent;
+      border-radius: 6px;
+      padding: 1.5rem;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .cert-card:hover {
+      border-left-color: var(--accent);
+      box-shadow: 0 4px 16px rgba(30,24,18,0.07);
+    }
+    .cert-icon {
+      width: 44px; height: 44px;
+      border-radius: 8px;
+      background: var(--parchment);
+      border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .cert-name { font-size: 0.88rem; font-weight: 500; color: var(--deep); margin-bottom: 0.25rem; }
+    .cert-issuer { font-size: 0.75rem; color: var(--muted); }
+
+    @media (max-width: 768px) {
+      .timeline-rail { display: none; }
+      .timeline-item { grid-template-columns: 1fr; opacity: 1; transform: none; }
+      .timeline-dot { display: none; }
+      .timeline-year { display: none; }
+      .company-header { border-radius: 8px 8px 0 0; }
+      .edu-grid, .cert-row { grid-template-columns: 1fr; }
+      .impact-strip { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">Soumi <span>Banerjee</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">About</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="blogs.html">Blogs</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main>
+    <div class="page-header">
+      <div class="section-label"><span>Career Journey</span></div>
+      <h1 class="section-heading" style="margin-bottom:0">
+        Professional <em>Experience</em>
+      </h1>
+    </div>
+
+    <!-- ═══ TIMELINE ═══ -->
+    <div class="timeline">
+      <div class="timeline-rail" id="timelineRail"></div>
+
+      <!-- ── The Chancery Pavilion ── -->
+      <article class="timeline-item reveal">
+        <div class="timeline-dot current">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/></svg>
+          <span class="timeline-year">2026</span>
+        </div>
+        <div class="timeline-content">
+          <div class="company-header">
+            <div class="company-logo-wrap">
+              <img src="TheChanceryPavilion_logo.png" alt="The Chancery Pavilion" />
+            </div>
+            <div class="company-meta">
+              <p class="company-name">The Chancery Pavilion</p>
+              <p class="company-type">Luxury Hospitality · Bengaluru</p>
+            </div>
+            <span class="current-badge">Current</span>
+          </div>
+
+          <div class="role-block">
+            <h2 class="role-title">Human Resources Intern</h2>
+            <div class="role-meta">
+              <span class="role-date">May 2026 – Present · 1 month</span>
+              <span class="role-loc">📍 Bengaluru, India</span>
+            </div>
+            <p class="role-desc">
+              Embedded within the Human Resources function of one of Bangalore's premier luxury
+              hospitality establishments, contributing to the full spectrum of HR operations in a
+              high-performance, service-excellence environment. Gaining deep exposure to hospitality
+              HR practices, workforce management, and the nuanced people dynamics of a five-star property.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── EvePaper ── -->
+      <article class="timeline-item reveal reveal-delay-1">
+        <div class="timeline-dot">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/></svg>
+          <span class="timeline-year">2025</span>
+        </div>
+        <div class="timeline-content">
+          <div class="company-header">
+            <div class="company-logo-wrap" style="background:#000;">
+              <img src="evepaper_logo.png" alt="EvePaper Pvt Ltd" />
+            </div>
+            <div class="company-meta">
+              <p class="company-name">EvePaper Pvt Ltd</p>
+              <p class="company-type">Technology Start-up · India</p>
+            </div>
+          </div>
+
+          <!-- Head HR Intern -->
+          <div class="role-block">
+            <h2 class="role-title">Head HR Intern</h2>
+            <div class="role-meta">
+              <span class="role-date">May 2025 – Aug 2025 · 4 months</span>
+              <span class="role-loc">📍 India · Remote</span>
+            </div>
+            <p class="role-desc">
+              Elevated to the Head HR Intern capacity, assuming managerial oversight of a team of HR associates
+              and a cohort of 30 Research and Promotions interns — orchestrating daily operations, performance
+              monitoring, and team cohesion at the organisational level.
+            </p>
+          </div>
+
+          <!-- HR Trainee -->
+          <div class="role-block">
+            <h2 class="role-title">Human Resource Trainee</h2>
+            <div class="role-meta">
+              <span class="role-date">May 2025 – Jul 2025 · 3 months</span>
+              <span class="role-loc">📍 India · Remote</span>
+            </div>
+            <ul class="achievement-list">
+              <li>
+                <span class="ach-dot">◈</span>
+                <span>Executed end-to-end talent acquisition encompassing sourcing, screening, and interviewing — successfully placing <strong>32 qualified candidates</strong> across technical and non-technical functions within a three-month tenure.</span>
+              </li>
+              <li>
+                <span class="ach-dot">◈</span>
+                <span>Spearheaded a <strong>cross-functional team of 12</strong> to design and deploy a comprehensive new-hire onboarding module, measurably accelerating integration and team productivity under the direct supervision of the HR Head.</span>
+              </li>
+              <li>
+                <span class="ach-dot">◈</span>
+                <span>Collaborated with hiring managers to synchronise recruitment strategies with evolving business objectives, leveraging Applicant Tracking Systems (ATS) for structured candidate assessment and seamless onboarding workflows.</span>
+              </li>
+              <li>
+                <span class="ach-dot">◈</span>
+                <span>Led a specialised team of 4 for targeted recruitment initiatives within Research and Promotions verticals.</span>
+              </li>
+            </ul>
+
+            <div class="impact-strip">
+              <div class="impact-item">
+                <span class="impact-num">32</span>
+                <span class="impact-lbl">Candidates Placed</span>
+              </div>
+              <div class="impact-item">
+                <span class="impact-num">12</span>
+                <span class="impact-lbl">Team Members Led</span>
+              </div>
+              <div class="impact-item">
+                <span class="impact-num">4</span>
+                <span class="impact-lbl">Direct Reports</span>
+              </div>
+              <div class="impact-item">
+                <span class="impact-num">3</span>
+                <span class="impact-lbl">Months Tenure</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── HDFC Life ── -->
+      <article class="timeline-item reveal reveal-delay-2">
+        <div class="timeline-dot">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/></svg>
+          <span class="timeline-year">2023</span>
+        </div>
+        <div class="timeline-content">
+          <div class="company-header">
+            <div class="company-logo-wrap">
+              <img src="HDFC_logo.png" alt="HDFC Life Insurance" />
+            </div>
+            <div class="company-meta">
+              <p class="company-name">HDFC Life Insurance</p>
+              <p class="company-type">Financial Services · Multinational</p>
+            </div>
+          </div>
+
+          <div class="role-block">
+            <h2 class="role-title">Graduate Trainee</h2>
+            <div class="role-meta">
+              <span class="role-date">Sep 2023 – May 2024 · 9 months</span>
+              <span class="role-loc">📍 Kolkata, West Bengal, India</span>
+            </div>
+            <ul class="achievement-list">
+              <li>
+                <span class="ach-dot">◈</span>
+                <span>Conducted rigorous needs analysis for a diverse client portfolio, delivering bespoke financial solutions and cultivating foundational competencies in stakeholder management and consultative practice.</span>
+              </li>
+              <li>
+                <span class="ach-dot">◈</span>
+                <span>Completed intensive corporate compliance and professional communication training, establishing a robust grounding in organisational policy frameworks and ethical standards — directly transferable to HR governance roles.</span>
+              </li>
+              <li>
+                <span class="ach-dot">◈</span>
+                <span>Immersed in multifaceted business operations within the insurance sector, contributing to strategic initiatives and client relationship management while honing analytical and solution-delivery capabilities.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+    </div><!-- /timeline -->
+
+    <!-- ═══ EDUCATION ═══ -->
+    <div class="edu-section">
+      <div class="section-label"><span>Education</span></div>
+      <h2 class="section-heading reveal">Academic <em>Foundation</em></h2>
+
+      <div class="edu-grid">
+        <div class="edu-card reveal reveal-delay-1">
+          <div class="edu-badge">MBA</div>
+          <div class="edu-info">
+            <h3>GIBS Business School, Bangalore</h3>
+            <p class="edu-degree">Master of Business Administration — Human Resource Management & Services</p>
+            <span class="edu-year">2025 – 2027</span>
+            <p class="edu-note">Specialisation in Strategic HRM · Currently Enrolled</p>
+          </div>
+        </div>
+        <div class="edu-card reveal reveal-delay-2">
+          <div class="edu-badge">BA</div>
+          <div class="edu-info">
+            <h3>The Heritage College, University of Calcutta</h3>
+            <p class="edu-degree">Bachelor of Arts (Honours) — English Literature</p>
+            <span class="edu-year">2020 – 2023</span>
+            <p class="edu-note">GPA 7.129 · First Class · Grade A</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ CERTIFICATIONS ═══ -->
+    <div class="cert-section">
+      <div class="section-label"><span>Licences & Certifications</span></div>
+      <div class="cert-row reveal">
+        <div class="cert-card">
+          <div class="cert-icon">
+            <svg viewBox="0 0 32 32" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="16" cy="16" r="14" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+              <text x="16" y="21" text-anchor="middle" font-size="12" font-family="Georgia,serif" fill="var(--accent)">N</text>
+            </svg>
+          </div>
+          <div>
+            <p class="cert-name">Advances in Strategic Human Resource Management</p>
+            <p class="cert-issuer">NPTEL · Issued March 2025</p>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">
+            <svg viewBox="0 0 32 32" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="28" height="28" rx="4" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+              <text x="16" y="21" text-anchor="middle" font-size="12" font-family="Arial,sans-serif" fill="var(--accent)">U</text>
+            </svg>
+          </div>
+          <div>
+            <p class="cert-name">HR Career Development: Build a Thriving HR Path</p>
+            <p class="cert-issuer">Udemy · Issued June 2025</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Soumi Banerjee. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="https://linkedin.com/in/soumi-banerjee-hrm" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:soumibanerjeehr@gmail.com">Email</a>
+    </div>
+  </footer>
+
+  <script src="assets.js"></script>
+  <script src="nav.js"></script>
+  <script>
+    // ── Timeline scroll animations ──
+    const rail  = document.getElementById('timelineRail');
+    const items = document.querySelectorAll('.timeline-item');
+
+    // Staggered entry for each item
+    const itemObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // slight stagger based on DOM order
+          const delay = Array.from(items).indexOf(entry.target) * 120;
+          setTimeout(() => entry.target.classList.add('tl-visible'), delay);
+          itemObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    items.forEach(item => itemObserver.observe(item));
+
+    // Rail fill — triggers when the timeline wrapper is visible
+    const railObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          // Small delay so the fill happens after items start appearing
+          setTimeout(() => rail.classList.add('filled'), 300);
+          railObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05 });
+
+    if (rail) railObserver.observe(rail.closest('.timeline'));
+  </script>
+</body>
+</html>

@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Journal — Soumi Banerjee | HR Perspectives</title>
+
+  <!-- SEO -->
+  <meta
+    name="description"
+    content="Thoughtful reflections on HR, workplace culture, employee experience, leadership, onboarding, psychological safety, and modern people practices by Soumi Banerjee."
+  />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://soumi-banerjee-hr.vercel.app/blogs.html" />
+  <meta property="og:title" content="Journal — Soumi Banerjee | HR Perspectives" />
+  <meta
+    property="og:description"
+    content="Reflections on people, workplaces, leadership, and the evolving future of HR."
+  />
+  <meta
+    property="og:image"
+    content="https://soumi-banerjee-hr.vercel.app/images/og-blogs.jpg"
+  />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #f7f3ed;
+      --paper: #efe7dc;
+      --card: rgba(255,255,255,0.55);
+      --text: #181411;
+      --muted: #786c61;
+      --gold: #b2874c;
+      --gold-soft: rgba(178,135,76,0.12);
+      --line: rgba(24,20,17,0.08);
+
+      --serif: 'Cormorant Garamond', serif;
+      --sans: 'DM Sans', sans-serif;
+
+      --max-width: 1280px;
+      --nav-height: 72px;
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at top left, rgba(178,135,76,0.08), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(178,135,76,0.06), transparent 30%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* NAV */
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      padding: 0 clamp(1.5rem, 4vw, 4rem);
+
+      background: rgba(247,243,237,0.82);
+      backdrop-filter: blur(18px);
+
+      border-bottom: 1px solid var(--line);
+
+      z-index: 999;
+    }
+
+    .brand {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: 0.3s ease;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold);
+    }
+
+    /* HERO */
+
+    .hero {
+      padding:
+        calc(var(--nav-height) + 5rem)
+        clamp(1.5rem, 5vw, 5rem)
+        5rem;
+    }
+
+    .hero-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .eyebrow-line {
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .eyebrow span {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 5rem;
+      align-items: end;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(4rem, 8vw, 7rem);
+      line-height: 0.9;
+      font-weight: 300;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-title em {
+      display: block;
+      color: var(--gold);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .hero-right {
+      padding-bottom: 1rem;
+    }
+
+    .hero-text {
+      font-size: 1rem;
+      line-height: 2;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      max-width: 420px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .stat h3 {
+      font-family: var(--serif);
+      font-size: 2.6rem;
+      color: var(--gold);
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .stat p {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    /* FEATURED */
+
+    .featured-wrap {
+      padding:
+        0
+        clamp(1.5rem, 5vw, 5rem)
+        3rem;
+    }
+
+    .featured {
+      max-width: var(--max-width);
+      margin: 0 auto;
+
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+
+      background: #111;
+      overflow: hidden;
+      border-radius: 28px;
+
+      box-shadow:
+        0 20px 60px rgba(0,0,0,0.12);
+    }
+
+    .featured-left {
+      position: relative;
+      padding: 4rem;
+      background:
+        linear-gradient(
+          135deg,
+          #17120f,
+          #241b14
+        );
+      color: white;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 540px;
+    }
+
+    .featured-left::before {
+      content: "01";
+      position: absolute;
+      right: -1rem;
+      bottom: -2rem;
+      font-size: 18rem;
+      font-family: var(--serif);
+      color: rgba(255,255,255,0.04);
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .featured-tag {
+      display: inline-flex;
+      width: fit-content;
+      padding: 0.45rem 0.9rem;
+      border: 1px solid rgba(255,255,255,0.14);
+
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+
+      color: rgba(255,255,255,0.68);
+    }
+
+    .featured-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.05;
+      font-weight: 400;
+      margin: 2rem 0;
+      max-width: 520px;
+    }
+
+    .featured-title em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .featured-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .featured-right {
+      background: var(--paper);
+      padding: 4rem;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .featured-desc {
+      font-size: 1rem;
+      line-height: 2;
+      color: #43372e;
+    }
+
+    .featured-footer {
+      margin-top: 3rem;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .read-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+
+      padding: 1rem 1.4rem;
+
+      border-radius: 999px;
+      background: var(--text);
+      color: white;
+
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+
+      transition: 0.35s var(--ease);
+    }
+
+    .read-btn:hover {
+      transform: translateY(-3px);
+      background: var(--gold);
+      color: var(--text);
+    }
+
+    /* SECTION */
+
+    .section {
+      padding:
+        2rem
+        clamp(1.5rem, 5vw, 5rem)
+        8rem;
+    }
+
+    .section-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+
+      margin-bottom: 3rem;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+    }
+
+    .section-title em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.5);
+
+      padding: 0.7rem 1rem;
+      border-radius: 999px;
+
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+
+      transition: 0.3s ease;
+      cursor: pointer;
+    }
+
+    .pill:hover,
+    .pill.active {
+      background: var(--text);
+      color: white;
+      border-color: var(--text);
+    }
+
+    /* GRID */
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    .card {
+      position: relative;
+
+      background: var(--card);
+      backdrop-filter: blur(10px);
+
+      border: 1px solid rgba(255,255,255,0.4);
+
+      border-radius: 26px;
+
+      overflow: hidden;
+
+      transition:
+        transform 0.45s var(--ease),
+        box-shadow 0.45s var(--ease),
+        border-color 0.45s var(--ease);
+
+      min-height: 420px;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+
+      box-shadow:
+        0 24px 60px rgba(0,0,0,0.09);
+
+      border-color: rgba(178,135,76,0.3);
+    }
+
+    .card-top {
+      padding: 2rem 2rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .card-index {
+      font-family: var(--serif);
+      font-size: 4rem;
+      color: rgba(24,20,17,0.08);
+      line-height: 1;
+    }
+
+    .card-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: 0 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      height: calc(100% - 110px);
+    }
+
+    .card-title {
+      font-family: var(--serif);
+      font-size: 2rem;
+      line-height: 1.08;
+      font-weight: 400;
+
+      margin-bottom: 1.2rem;
+    }
+
+    .card-title em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .card-desc {
+      color: #4d4036;
+      line-height: 1.9;
+      font-size: 0.96rem;
+      flex: 1;
+    }
+
+    .card-footer {
+      margin-top: 2rem;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .card-date {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .card-arrow {
+      width: 42px;
+      height: 42px;
+
+      border-radius: 50%;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background: var(--gold-soft);
+
+      transition: 0.3s ease;
+    }
+
+    .card:hover .card-arrow {
+      transform: translateX(5px);
+      background: var(--gold);
+      color: white;
+    }
+
+    /* CTA */
+
+    .cta {
+      padding:
+        0
+        clamp(1.5rem, 5vw, 5rem)
+        8rem;
+    }
+
+    .cta-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+
+      border-radius: 32px;
+
+      background:
+        linear-gradient(
+          135deg,
+          #18120d,
+          #2a2018
+        );
+
+      padding: 5rem 4rem;
+
+      color: white;
+
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-inner::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: rgba(178,135,76,0.08);
+      top: -180px;
+      right: -120px;
+    }
+
+    .cta-title {
+      position: relative;
+      z-index: 2;
+
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1;
+      font-weight: 300;
+
+      margin-bottom: 1.5rem;
+      max-width: 780px;
+    }
+
+    .cta-title em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .cta-text {
+      position: relative;
+      z-index: 2;
+
+      max-width: 620px;
+
+      color: rgba(255,255,255,0.7);
+      line-height: 2;
+
+      margin-bottom: 2.5rem;
+    }
+
+    .cta-btn {
+      position: relative;
+      z-index: 2;
+
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+
+      background: white;
+      color: var(--text);
+
+      padding: 1rem 1.4rem;
+      border-radius: 999px;
+
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+
+      transition: 0.3s ease;
+    }
+
+    .cta-btn:hover {
+      background: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 0 1.5rem 3rem;
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+
+      border-top: 1px solid var(--line);
+
+      padding-top: 2rem;
+
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+    }
+
+    .footer-brand span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .footer-copy {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    /* ANIMATIONS */
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition:
+        opacity 0.8s var(--ease),
+        transform 0.8s var(--ease);
+    }
+
+    .fade-up.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .featured,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .featured-left,
+      .featured-right {
+        min-height: auto;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding-top: calc(var(--nav-height) + 3rem);
+      }
+
+      .featured-left,
+      .featured-right,
+      .cta-inner {
+        padding: 2rem;
+      }
+
+      .card {
+        min-height: auto;
+      }
+
+      .card-body {
+        height: auto;
+      }
+
+      .hero-title {
+        font-size: 4rem;
+      }
+
+      .cta-title {
+        line-height: 1.08;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+
+  <nav class="nav">
+    <a href="index.html" class="brand">
+      Soumi <span>Banerjee</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="blogs.html" class="active">Journal</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="hero-inner">
+
+      <div class="eyebrow fade-up">
+        <div class="eyebrow-line"></div>
+        <span>Human Resources Perspectives</span>
+      </div>
+
+      <div class="hero-grid">
+
+        <div class="fade-up">
+          <h1 class="hero-title">
+            Ideas on
+            <em>People & Work</em>
+          </h1>
+        </div>
+
+        <div class="hero-right fade-up">
+          <p class="hero-text">
+            Reflections on workplace culture, onboarding, employee
+            experience, leadership, psychological safety, and the
+            evolving future of people management.
+          </p>
+
+          <div class="stats">
+            <div class="stat">
+              <h3>05</h3>
+              <p>Published Essays</p>
+            </div>
+
+            <div class="stat">
+              <h3>HR</h3>
+              <p>People & Culture</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+
+  <section class="featured-wrap">
+    <a href="blog_1.html" class="featured fade-up">
+
+      <div class="featured-left">
+
+        <div class="featured-tag">
+          Featured Article
+        </div>
+
+        <div>
+          <h2 class="featured-title">
+            Beyond the Resume:
+            <em>Why Empathy is the Most Underrated Hiring Tool</em>
+          </h2>
+
+          <div class="featured-meta">
+            <span>May 2026</span>
+            <span>•</span>
+            <span>Recruitment</span>
+            <span>•</span>
+            <span>Human-Centric HR</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="featured-right">
+
+        <p class="featured-desc">
+          In an era shaped by ATS filters, automation, and algorithmic
+          shortlisting, organisations risk reducing people to data points.
+          This article explores why empathy, emotional intelligence, and
+          active listening remain essential in building meaningful hiring
+          experiences.
+        </p>
+
+        <div class="featured-footer">
+
+          <div style="color: var(--muted); font-size: 0.82rem;">
+            6 min read
+          </div>
+
+          <div class="read-btn">
+            Read Article →
+          </div>
+
+        </div>
+
+      </div>
+
+    </a>
+  </section>
+
+  <!-- ARTICLES -->
+
+  <section class="section">
+
+    <div class="section-inner">
+
+      <div class="section-head fade-up">
+
+        <h2 class="section-title">
+          Recent <em>Essays</em>
+        </h2>
+
+        <div class="filter-row">
+          <div class="pill active">All</div>
+          <div class="pill">Culture</div>
+          <div class="pill">Leadership</div>
+          <div class="pill">Engagement</div>
+          <div class="pill">Onboarding</div>
+        </div>
+
+      </div>
+
+      <div class="grid">
+
+        <!-- CARD 1 -->
+
+        <a href="blog_2.html" class="card fade-up">
+
+          <div class="card-top">
+            <div class="card-tag">Onboarding</div>
+            <div class="card-index">02</div>
+          </div>
+
+          <div class="card-body">
+
+            <h3 class="card-title">
+              Day One Matters:
+              <em>Designing Onboarding Experiences That Last</em>
+            </h3>
+
+            <p class="card-desc">
+              Onboarding is not a one-day administrative procedure. It is
+              the first emotional and cultural interaction between an
+              organisation and its newest employee — and it shapes
+              belonging from the very beginning.
+            </p>
+
+            <div class="card-footer">
+              <div class="card-date">
+                April 2026
+              </div>
+
+              <div class="card-arrow">
+                →
+              </div>
+            </div>
+
+          </div>
+
+        </a>
+
+        <!-- CARD 2 -->
+
+        <a href="blog_3.html" class="card fade-up">
+
+          <div class="card-top">
+            <div class="card-tag">Engagement</div>
+            <div class="card-index">03</div>
+          </div>
+
+          <div class="card-body">
+
+            <h3 class="card-title">
+              The Quiet Quitting Conversation
+              <em>HR Isn't Having</em>
+            </h3>
+
+            <p class="card-desc">
+              Disengagement rarely appears suddenly. It grows silently
+              through burnout, emotional distance, and unacknowledged
+              fatigue. Organisations that listen early retain people
+              longer.
+            </p>
+
+            <div class="card-footer">
+              <div class="card-date">
+                March 2026
+              </div>
+
+              <div class="card-arrow">
+                →
+              </div>
+            </div>
+
+          </div>
+
+        </a>
+
+        <!-- CARD 3 -->
+
+        <a href="blog_4.html" class="card fade-up">
+
+          <div class="card-top">
+            <div class="card-tag">Leadership</div>
+            <div class="card-index">04</div>
+          </div>
+
+          <div class="card-body">
+
+            <h3 class="card-title">
+              Psychological Safety:
+              <em>The Invisible Infrastructure of High-Performing Teams</em>
+            </h3>
+
+            <p class="card-desc">
+              Teams thrive when people feel safe enough to contribute,
+              question, experiment, and fail without fear. Psychological
+              safety is not a soft skill — it is a performance multiplier.
+            </p>
+
+            <div class="card-footer">
+              <div class="card-date">
+                February 2026
+              </div>
+
+              <div class="card-arrow">
+                →
+              </div>
+            </div>
+
+          </div>
+
+        </a>
+
+        <!-- CARD 4 -->
+
+        <a href="blog_5.html" class="card fade-up">
+
+          <div class="card-top">
+            <div class="card-tag">Employee Experience</div>
+            <div class="card-index">05</div>
+          </div>
+
+          <div class="card-body">
+
+            <h3 class="card-title">
+              What Corporate HR Can Learn
+              <em>from the Hospitality Industry</em>
+            </h3>
+
+            <p class="card-desc">
+              Luxury hospitality has long mastered the art of making
+              people feel seen and valued. This article explores how HR
+              can adopt the same philosophy internally for employees.
+            </p>
+
+            <div class="card-footer">
+              <div class="card-date">
+                January 2026
+              </div>
+
+              <div class="card-arrow">
+                →
+              </div>
+            </div>
+
+          </div>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CTA -->
+
+  <section class="cta">
+
+    <div class="cta-inner fade-up">
+
+      <h2 class="cta-title">
+        Building workplaces that put
+        <em>people first.</em>
+      </h2>
+
+      <p class="cta-text">
+        These essays explore the human side of organisations —
+        empathy, communication, belonging, leadership, culture,
+        and employee experience in a rapidly evolving world of work.
+      </p>
+
+      <a href="contact.html" class="cta-btn">
+        Connect With Me →
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-inner">
+
+      <div class="footer-brand">
+        Soumi <span>Banerjee</span>
+      </div>
+
+      <div class="footer-copy">
+        © 2026 • HR Perspectives & Workplace Reflections
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- JS -->
+
+  <script>
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if(entry.isIntersecting){
+            entry.target.classList.add("show");
+          }
+        });
+      },
+      {
+        threshold: 0.12
+      }
+    );
+
+    document.querySelectorAll(".fade-up").forEach((el) => {
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>

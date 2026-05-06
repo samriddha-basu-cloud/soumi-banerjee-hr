@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Contact — Soumi Banerjee</title>
+
+  <meta
+    name="description"
+    content="Connect with Soumi Banerjee regarding HR opportunities, collaborations, workplace culture, and people management discussions."
+  />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Contact — Soumi Banerjee" />
+  <meta property="og:description" content="Let's connect and discuss people, culture, HR, and opportunities." />
+  <meta property="og:url" content="https://soumi-banerjee-hr.vercel.app/contact.html" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+
+      --bg:#f7f3ed;
+      --paper:#efe7dc;
+      --cream:#fbf8f4;
+      --ink:#171310;
+      --muted:#7d7167;
+      --gold:#b2874c;
+      --line:rgba(23,19,16,.08);
+
+      --serif:'Cormorant Garamond', serif;
+      --sans:'DM Sans', sans-serif;
+
+      --nav-h:72px;
+      --max:1320px;
+
+      --ease:cubic-bezier(.22,1,.36,1);
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:var(--bg);
+      color:var(--ink);
+      font-family:var(--sans);
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+
+      background:
+        radial-gradient(circle at top left, rgba(178,135,76,.08), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(178,135,76,.06), transparent 30%);
+
+      pointer-events:none;
+      z-index:-1;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    /* NAV */
+
+    .nav{
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+
+      height:var(--nav-h);
+
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+
+      padding:0 clamp(1.5rem,5vw,4rem);
+
+      background:rgba(247,243,237,.82);
+      backdrop-filter:blur(18px);
+
+      border-bottom:1px solid var(--line);
+
+      z-index:999;
+    }
+
+    .nav-logo{
+      font-family:var(--serif);
+      font-size:1.4rem;
+      color:var(--ink);
+    }
+
+    .nav-logo span{
+      color:var(--gold);
+      font-style:italic;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:2rem;
+      list-style:none;
+    }
+
+    .nav-links a{
+      font-size:.74rem;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color:var(--muted);
+      font-weight:600;
+      transition:.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active{
+      color:var(--gold);
+    }
+
+    /* HERO */
+
+    .contact-hero{
+
+      min-height:100vh;
+
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+
+      position:relative;
+    }
+
+    /* LEFT */
+
+    .hero-left{
+
+      background:
+        linear-gradient(
+          135deg,
+          #17120f,
+          #241b14
+        );
+
+      position:relative;
+      overflow:hidden;
+
+      padding:
+        calc(var(--nav-h) + 5rem)
+        clamp(1.8rem,5vw,5rem)
+        5rem;
+
+      display:flex;
+      align-items:center;
+    }
+
+    .hero-left::before{
+      content:"";
+      position:absolute;
+
+      width:480px;
+      height:480px;
+
+      border-radius:50%;
+
+      border:1px solid rgba(255,255,255,.05);
+
+      bottom:-180px;
+      right:-120px;
+    }
+
+    .hero-left::after{
+      content:"";
+      position:absolute;
+
+      width:300px;
+      height:300px;
+
+      border-radius:50%;
+
+      border:1px solid rgba(255,255,255,.04);
+
+      bottom:-80px;
+      right:-60px;
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:2;
+
+      max-width:620px;
+    }
+
+    .eyebrow{
+      display:flex;
+      align-items:center;
+      gap:1rem;
+
+      margin-bottom:2rem;
+    }
+
+    .eyebrow-line{
+      width:48px;
+      height:1px;
+      background:var(--gold);
+    }
+
+    .eyebrow span{
+      font-size:.7rem;
+      letter-spacing:.26em;
+      text-transform:uppercase;
+      color:var(--gold);
+      font-weight:700;
+    }
+
+    .hero-title{
+      font-family:var(--serif);
+      font-size:clamp(3.5rem,7vw,6.2rem);
+      line-height:.9;
+      font-weight:300;
+
+      color:#fff;
+
+      margin-bottom:1.5rem;
+    }
+
+    .hero-title em{
+      color:var(--gold);
+      font-style:italic;
+    }
+
+    .hero-text{
+      color:rgba(255,255,255,.68);
+
+      font-size:1rem;
+      line-height:2;
+
+      max-width:520px;
+
+      margin-bottom:3rem;
+    }
+
+    /* CONTACT CARDS */
+
+    .contact-cards{
+      display:flex;
+      flex-direction:column;
+      gap:1rem;
+    }
+
+    .contact-card{
+
+      display:flex;
+      align-items:center;
+      gap:1rem;
+
+      padding:1.1rem 1.2rem;
+
+      background:rgba(255,255,255,.05);
+
+      border:1px solid rgba(255,255,255,.06);
+
+      border-radius:22px;
+
+      backdrop-filter:blur(12px);
+
+      transition:
+        transform .35s var(--ease),
+        border-color .35s var(--ease),
+        background .35s var(--ease);
+    }
+
+    .contact-card:hover{
+      transform:translateX(6px);
+
+      background:rgba(255,255,255,.08);
+
+      border-color:rgba(178,135,76,.3);
+    }
+
+    .contact-icon{
+      width:52px;
+      height:52px;
+
+      border-radius:50%;
+
+      background:rgba(255,255,255,.06);
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      flex-shrink:0;
+
+      color:var(--gold);
+
+      font-size:1rem;
+    }
+
+    .contact-label{
+      font-size:.68rem;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color:rgba(255,255,255,.45);
+
+      margin-bottom:.2rem;
+    }
+
+    .contact-value{
+      color:#fff;
+      font-size:.95rem;
+    }
+
+    /* PROFILE */
+
+    .profile{
+
+      margin-top:3rem;
+      padding-top:2rem;
+
+      border-top:1px solid rgba(255,255,255,.08);
+
+      display:flex;
+      align-items:center;
+      gap:1rem;
+    }
+
+    .profile img{
+      width:58px;
+      height:58px;
+
+      border-radius:50%;
+
+      object-fit:cover;
+
+      border:2px solid rgba(178,135,76,.35);
+
+      box-shadow:
+        0 10px 30px rgba(0,0,0,.22);
+    }
+
+    .profile-name{
+      color:#fff;
+      font-size:.95rem;
+      font-weight:600;
+    }
+
+    .profile-role{
+      margin-top:.25rem;
+
+      color:rgba(255,255,255,.55);
+
+      font-size:.8rem;
+    }
+
+    .availability{
+      margin-top:.55rem;
+
+      display:flex;
+      align-items:center;
+      gap:.55rem;
+
+      color:#b7d7c5;
+      font-size:.78rem;
+    }
+
+    .availability-dot{
+      width:8px;
+      height:8px;
+
+      border-radius:50%;
+
+      background:#6BCFA8;
+
+      box-shadow:
+        0 0 0 4px rgba(107,207,168,.15);
+
+      animation:pulse 2s ease infinite;
+    }
+
+    @keyframes pulse{
+      0%,100%{
+        box-shadow:0 0 0 4px rgba(107,207,168,.15);
+      }
+
+      50%{
+        box-shadow:0 0 0 8px rgba(107,207,168,.05);
+      }
+    }
+
+    /* RIGHT */
+
+    .hero-right{
+
+      position:relative;
+
+      padding:
+        calc(var(--nav-h) + 5rem)
+        clamp(1.8rem,5vw,5rem)
+        5rem;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .form-panel{
+
+      width:100%;
+      max-width:560px;
+
+      background:rgba(255,255,255,.45);
+
+      backdrop-filter:blur(18px);
+
+      border:1px solid rgba(255,255,255,.5);
+
+      border-radius:32px;
+
+      padding:3rem;
+
+      box-shadow:
+        0 20px 60px rgba(0,0,0,.06);
+    }
+
+    .form-title{
+      font-family:var(--serif);
+      font-size:2.4rem;
+      font-weight:400;
+
+      margin-bottom:.6rem;
+    }
+
+    .form-title em{
+      color:var(--gold);
+      font-style:italic;
+    }
+
+    .form-sub{
+      color:var(--muted);
+      line-height:1.8;
+
+      margin-bottom:2.5rem;
+    }
+
+    /* FORM */
+
+    .contact-form{
+      display:flex;
+      flex-direction:column;
+      gap:1.3rem;
+    }
+
+    .form-row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:1rem;
+    }
+
+    .form-group{
+      display:flex;
+      flex-direction:column;
+      gap:.55rem;
+    }
+
+    .form-group label{
+      font-size:.72rem;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:var(--muted);
+      font-weight:600;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select{
+
+      width:100%;
+
+      padding:1rem 1.1rem;
+
+      background:rgba(255,255,255,.7);
+
+      border:1px solid rgba(255,255,255,.5);
+
+      border-radius:18px;
+
+      backdrop-filter:blur(10px);
+
+      font-family:var(--sans);
+      font-size:.95rem;
+
+      color:var(--ink);
+
+      outline:none;
+
+      transition:
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+    }
+
+    .form-group textarea{
+      resize:vertical;
+      min-height:150px;
+      line-height:1.8;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus{
+
+      transform:translateY(-1px);
+
+      border-color:rgba(178,135,76,.45);
+
+      box-shadow:
+        0 10px 30px rgba(178,135,76,.08);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder{
+      color:#9c8f83;
+    }
+
+    /* BUTTON */
+
+    .submit-btn{
+
+      width:100%;
+
+      padding:1rem 1.4rem;
+
+      border:none;
+
+      border-radius:999px;
+
+      background:var(--ink);
+
+      color:#fff;
+
+      font-size:.78rem;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      font-weight:700;
+
+      cursor:pointer;
+
+      margin-top:.5rem;
+
+      transition:
+        transform .35s var(--ease),
+        background .35s ease;
+    }
+
+    .submit-btn:hover{
+      transform:translateY(-3px);
+      background:var(--gold);
+    }
+
+    /* FOOTER */
+
+    footer{
+
+      padding:2rem clamp(1.5rem,5vw,4rem) 3rem;
+
+      border-top:1px solid var(--line);
+
+      display:flex;
+      justify-content:space-between;
+      gap:1rem;
+      flex-wrap:wrap;
+    }
+
+    .footer-copy{
+      color:var(--muted);
+      font-size:.82rem;
+    }
+
+    .footer-links{
+      display:flex;
+      gap:1.5rem;
+    }
+
+    .footer-links a{
+      color:var(--muted);
+      font-size:.82rem;
+      transition:.3s ease;
+    }
+
+    .footer-links a:hover{
+      color:var(--gold);
+    }
+
+    /* MOBILE */
+
+    @media(max-width:980px){
+
+      .contact-hero{
+        grid-template-columns:1fr;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      .hero-left,
+      .hero-right{
+        padding-left:1.5rem;
+        padding-right:1.5rem;
+      }
+
+      .form-panel{
+        padding:2rem;
+      }
+    }
+
+    @media(max-width:640px){
+
+      .hero-title{
+        font-size:4rem;
+      }
+
+      .form-row{
+        grid-template-columns:1fr;
+      }
+
+      .form-panel{
+        border-radius:24px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+
+  <nav class="nav">
+
+    <a href="index.html" class="nav-logo">
+      Soumi <span>Banerjee</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="blogs.html">Journal</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <main class="contact-hero">
+
+    <!-- LEFT -->
+
+    <section class="hero-left">
+
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          <div class="eyebrow-line"></div>
+          <span>Let's Connect</span>
+        </div>
+
+        <h1 class="hero-title">
+          Start a
+          <em>Conversation</em>
+        </h1>
+
+        <p class="hero-text">
+          Whether you are reaching out regarding opportunities,
+          collaborations, internships, HR discussions, or simply wish
+          to exchange perspectives on workplace culture and people
+          management — I would love to hear from you.
+        </p>
+
+        <div class="contact-cards">
+
+          <!-- EMAIL -->
+
+          <a
+            href="mailto:soumibanerjeehr@gmail.com"
+            class="contact-card"
+          >
+
+            <div class="contact-icon">
+              ✉
+            </div>
+
+            <div>
+              <div class="contact-label">
+                Email
+              </div>
+
+              <div class="contact-value">
+                soumibanerjeehr@gmail.com
+              </div>
+            </div>
+
+          </a>
+
+          <!-- LINKEDIN -->
+
+          <a
+            href="https://linkedin.com/in/soumi-banerjee-hrm"
+            target="_blank"
+            class="contact-card"
+          >
+
+            <div class="contact-icon">
+              in
+            </div>
+
+            <div>
+              <div class="contact-label">
+                LinkedIn
+              </div>
+
+              <div class="contact-value">
+                soumi-banerjee-hrm
+              </div>
+            </div>
+
+          </a>
+
+          <!-- LOCATION -->
+
+          <div class="contact-card">
+
+            <div class="contact-icon">
+              ⌂
+            </div>
+
+            <div>
+              <div class="contact-label">
+                Location
+              </div>
+
+              <div class="contact-value">
+                Bengaluru, Karnataka, India
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- PROFILE -->
+
+        <div class="profile">
+
+          <img src="profile.png" alt="Soumi Banerjee">
+
+          <div>
+
+            <div class="profile-name">
+              Soumi Banerjee
+            </div>
+
+            <div class="profile-role">
+              Summers @ The Chancery Pavilion | PGDM (HRM)
+            </div>
+
+            <div class="availability">
+              <span class="availability-dot"></span>
+              Open to opportunities
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- RIGHT -->
+
+    <section class="hero-right">
+
+      <div class="form-panel">
+
+        <h2 class="form-title">
+          Send a <em>Message</em>
+        </h2>
+
+        <p class="form-sub">
+          I typically respond within 24–48 hours.
+        </p>
+
+        <form class="contact-form">
+
+          <div class="form-row">
+
+            <div class="form-group">
+              <label>First Name</label>
+
+              <input
+                type="text"
+                placeholder="Jane"
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Last Name</label>
+
+              <input
+                type="text"
+                placeholder="Doe"
+              />
+            </div>
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Email Address</label>
+
+            <input
+              type="email"
+              placeholder="jane@company.com"
+            />
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Subject</label>
+
+            <select>
+              <option>Internship / Job Opportunity</option>
+              <option>Collaboration</option>
+              <option>Professional Enquiry</option>
+              <option>HR Discussion</option>
+              <option>Other</option>
+            </select>
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Message</label>
+
+            <textarea
+              placeholder="Share what’s on your mind..."
+            ></textarea>
+
+          </div>
+
+          <button class="submit-btn">
+            Send Message →
+          </button>
+
+        </form>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-copy">
+      © 2026 Soumi Banerjee. All rights reserved.
+    </div>
+
+    <div class="footer-links">
+      <a href="blogs.html">Journal</a>
+      <a href="mailto:soumibanerjeehr@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/soumi-banerjee-hrm">LinkedIn</a>
+    </div>
+
+  </footer>
+
+</body>
+</html>

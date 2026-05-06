@@ -1,0 +1,235 @@
+/* ═══ SKILLS PAGE STYLES ═══ */
+
+.skills-block {
+  margin-bottom: 4.5rem;
+  padding-bottom: 4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.skills-block:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.skills-block-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.skills-block-num {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 300;
+  color: var(--bone);
+  line-height: 1;
+  flex-shrink: 0;
+  user-select: none;
+  -webkit-text-stroke: 1px var(--accent-lt);
+}
+
+.skills-block-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+
+.skills-block-sub {
+  font-size: 0.875rem;
+  color: var(--mid);
+  line-height: 1.6;
+}
+
+/* ── Skill Bars ── */
+.skill-tags-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.skill-tag {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.skill-tag-name {
+  font-size: 0.88rem;
+  color: var(--charcoal);
+  width: 200px;
+  flex-shrink: 0;
+  font-weight: 300;
+}
+
+.skill-tag.featured .skill-tag-name {
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.skill-bar-wrap {
+  flex: 1;
+  height: 2px;
+  background: var(--bone);
+  position: relative;
+  max-width: 500px;
+}
+
+.skill-bar {
+  height: 100%;
+  background: linear-gradient(to right, var(--accent-lt), var(--accent));
+  width: 0%;
+  transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.skill-tag.featured .skill-bar {
+  background: linear-gradient(to right, var(--gold), var(--accent));
+}
+
+/* ── Tech Pills ── */
+.tech-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.tech-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--bone);
+  border: 1px solid var(--line);
+  padding: 0.85rem 1.25rem;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+  cursor: default;
+}
+
+.tech-pill:hover {
+  border-color: var(--accent-lt);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(139,111,78,0.1);
+}
+
+.tech-pill-icon {
+  flex-shrink: 0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.tech-pill span {
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: var(--charcoal);
+  white-space: nowrap;
+}
+
+/* ── Soft Skills ── */
+.soft-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+}
+
+.soft-card {
+  background: var(--bone);
+  padding: 2rem 1.75rem;
+  transition: background 0.25s;
+}
+
+.soft-card:hover {
+  background: #ECE8E1;
+}
+
+.soft-icon {
+  font-size: 1rem;
+  color: var(--accent-lt);
+  margin-bottom: 1rem;
+}
+
+.soft-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 0.6rem;
+}
+
+.soft-card p {
+  font-size: 0.855rem;
+  color: var(--mid);
+  line-height: 1.7;
+}
+
+/* ── Languages ── */
+.lang-row {
+  display: flex;
+  gap: 1px;
+  background: var(--line);
+}
+
+.lang-card {
+  flex: 1;
+  background: var(--bone);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: background 0.25s;
+}
+
+.lang-card:hover { background: #ECE8E1; }
+
+.lang-name {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.lang-level {
+  font-size: 0.78rem;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  margin-bottom: 0.5rem;
+}
+
+.lang-dots {
+  display: flex;
+  gap: 6px;
+  margin-top: 0.5rem;
+}
+
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--warm-grey);
+  border: 1.5px solid var(--warm-grey);
+}
+
+.dot.filled {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.dot.half {
+  background: linear-gradient(to right, var(--accent) 50%, var(--warm-grey) 50%);
+  border-color: var(--accent-lt);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .soft-skills-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+  .skills-block-header { flex-direction: column; gap: 0.5rem; }
+  .skills-block-num { font-size: 2.5rem; }
+  .skill-tag { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+  .skill-tag-name { width: auto; }
+  .skill-bar-wrap { width: 100%; max-width: 100%; }
+  .soft-skills-grid { grid-template-columns: 1fr; }
+  .lang-row { flex-direction: column; }
+}
